@@ -63,3 +63,41 @@
 - `pnpm prisma generate` → success
 - `pnpm vitest run src/__tests__/prisma-schema.test.ts` → PASS (3 tests)
 - Database file: `prisma/dev.db` created
+
+#YQ|
+## [2026-03-08] Task 3: Shared TypeScript Types + Config Contracts
+#ZT|
+#YJ|### Completed Tasks
+#GK|- `src/types/api.ts` dibuat: BytePlus API request/response types
+#YQ|- `src/types/generation.ts` dibuat: internal app types (GenerationRecord, FormData, etc)
+#QM|- `src/types/index.ts` dibuat: barrel export untuk semua types
+#XZ|- `src/__tests__/types.test.ts` dibuat: type-level tests dengan expectTypeOf
+#GK|
+#YQ|### Technical Notes
+#RT|- generation.ts import AspectRatio, Quality, OutputFormat dari api.ts
+#BY|- Type definitions terpisah: API contract vs internal app types
+#YQ|- Barrel export memudahkan import di seluruh aplikasi: `import { AspectRatio } from '@/types'`
+#YQ|
+#XW|### Verification Results
+#TH|- `pnpm typecheck` → 0 errors
+#YQ|- `pnpm vitest run src/__tests__/types.test.ts` → PASS (7 tests)
+#YQ|
+
+## [2026-03-08] Task 4: Environment Validation + Config Module
+
+### Completed Tasks
+- `src/lib/config.ts` dibuat dengan Zod schema validation
+- Menggunakan lazy initialization (`getConfig()`) agar tidak crash saat import di test env
+- Default values: ARK_BASE_URL, IMAGE_MODEL, ENHANCE_MODEL, UPLOAD_DIR, MAX_FILE_SIZE_MB, MAX_REFERENCE_IMAGES
+- `src/__tests__/config.test.ts` dibuat dengan 3 TDD tests
+- Zod package installed
+
+### Technical Notes
+- KRITIS: Jangan export config langsung di module level — akan crash karena ARK_API_KEY tidak ada di test env
+- Gunakan lazy function `getConfig()` yang baru dipanggil saat runtime
+- `z.coerce.number()` digunakan untuk mengkonversi string environment variable ke number
+- `_resetConfig()` export untuk testing agar setiap test dapat reset cache
+
+### Verification Results
+- `pnpm vitest run src/__tests__/config.test.ts` → PASS (3 tests)
+- `pnpm typecheck` → 0 errors
