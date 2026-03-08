@@ -1,65 +1,263 @@
-import Image from "next/image";
+'use client'
 
-export default function Home() {
+import { useState, useCallback } from 'react'
+import { Navigation } from '@/components/layout/Navigation'
+import { PromptInput } from '@/components/generator/PromptInput'
+import { GenerationOptions } from '@/components/generator/GenerationOptions'
+import { ReferenceImageUpload } from '@/components/generator/ReferenceImageUpload'
+import { PromptTemplates } from '@/components/generator/PromptTemplates'
+import { GalleryGrid } from '@/components/gallery/GalleryGrid'
+import { DownloadDialog } from '@/components/gallery/DownloadDialog'
+import { Button } from '@/components/ui/button'
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import { Separator } from '@/components/ui/separator'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import { Wand2, Loader2, ImageIcon } from 'lucide-react'
+import Image from 'next/image'
+import type { AspectRatio, Quality, OutputFormat } from '@/types/api'
+import type { GenerationRecord } from '@/types/generation'
+
+export default function HomePage() {
+  // Form state
+  const [prompt, setPrompt] = useState('')
+  const [enhance, setEnhance] = useState(true)
+  const [enhancedPrompt, setEnhancedPrompt] = useState('')
+  const [aspectRatio, setAspectRatio] = useState<AspectRatio>('1:1')
+  const [quality, setQuality] = useState<Quality>('2K')
+  const [outputFormat, setOutputFormat] = useState<OutputFormat>('png')
+  const [referenceImage, setReferenceImage] = useState<File | undefined>()
+
+  // UI state
+  const [isGenerating, setIsGenerating] = useState(false)
+  const [isEnhancing, setIsEnhancing] = useState(false)
+  const [generatedImage, setGeneratedImage] = useState<string | null>(null)
+  const [error, setError] = useState<string>('')
+  const [history, setHistory] = useState<GenerationRecord[]>([])
+  const [isLoadingHistory, setIsLoadingHistory] = useState(false)
+  const [selectedRecord, setSelectedRecord] = useState<GenerationRecord | null>(null)
+  const [downloadDialogOpen, setDownloadDialogOpen] = useState(false)
+
+  const handleEnhance = useCallback(async () => {
+    if (!prompt.trim()) return
+    setIsEnhancing(true)
+    setError('')
+    try {
+      const res = await fetch('/api/prompt/enhance', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ prompt }),
+      })
+      if (!res.ok) {
+        const data = await res.json() as { error: string }
+        throw new Error(data.error)
+      }
+      const data = await res.json() as { enhancedPrompt: string }
+      setEnhancedPrompt(data.enhancedPrompt)
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Gagal memperkuat prompt')
+    } finally {
+      setIsEnhancing(false)
+    }
+  }, [prompt])
+
+  const handleGenerate = async () => {
+    if (!prompt.trim()) {
+      setError('Masukkan prompt terlebih dahulu')
+      return
+    }
+    setIsGenerating(true)
+    setError('')
+
+    try {
+      let referenceImageBase64: string | undefined
+      if (referenceImage) {
+        const buffer = await referenceImage.arrayBuffer()
+        const bytes = new Uint8Array(buffer)
+        let binary = ''
+        for (const byte of bytes) binary += String.fromCharCode(byte)
+        referenceImageBase64 = btoa(binary)
+      }
+
+      const res = await fetch('/api/generations', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          prompt,
+          aspectRatio,
+          quality,
+          enhance,
+          referenceImageBase64,
+        }),
+      })
+
+      if (!res.ok) {
+        const data = await res.json() as { error: string }
+        throw new Error(data.error)
+      }
+
+      const data = await res.json() as { id: number; imagePath: string; prompt: string; enhancedPrompt?: string; createdAt: string }
+      setGeneratedImage(data.imagePath)
+      if (data.enhancedPrompt) setEnhancedPrompt(data.enhancedPrompt)
+
+      // Refresh history
+      loadHistory()
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Gagal menghasilkan gambar')
+    } finally {
+      setIsGenerating(false)
+    }
+  }
+
+  const loadHistory = useCallback(async () => {
+    setIsLoadingHistory(true)
+    try {
+      const res = await fetch('/api/history?limit=20')
+      if (res.ok) {
+        const data = await res.json() as { records: GenerationRecord[] }
+        setHistory(data.records)
+      }
+    } catch {
+      // ignore
+    } finally {
+      setIsLoadingHistory(false)
+    }
+  }, [])
+
+  const handleSelectRecord = (record: GenerationRecord) => {
+    setSelectedRecord(record)
+    setDownloadDialogOpen(true)
+  }
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
+    <div className="min-h-screen bg-background">
+      <Navigation />
+
+      <main className="container mx-auto px-4 py-6 max-w-7xl">
+        <Tabs defaultValue="generator" className="space-y-6">
+          <TabsList className="bg-secondary">
+            <TabsTrigger value="generator" className="gap-2">
+              <Wand2 className="h-4 w-4" />
+              Generator
+            </TabsTrigger>
+            <TabsTrigger value="gallery" className="gap-2" onClick={loadHistory}>
+              <ImageIcon className="h-4 w-4" />
+              Galeri
+            </TabsTrigger>
+          </TabsList>
+
+          {/* Generator Tab */}
+          <TabsContent value="generator" className="space-y-0">
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              {/* Left Panel — Controls */}
+              <div className="lg:col-span-1 space-y-4">
+                <Card className="border-border">
+                  <CardHeader className="pb-4">
+                    <CardTitle className="text-base">Pengaturan Generator</CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-5">
+                    <PromptInput
+                      value={prompt}
+                      onChange={setPrompt}
+                      enhance={enhance}
+                      onEnhanceToggle={setEnhance}
+                      onEnhance={handleEnhance}
+                      isEnhancing={isEnhancing}
+                      enhancedPrompt={enhancedPrompt}
+                    />
+
+                    <Separator />
+
+                    <GenerationOptions
+                      aspectRatio={aspectRatio}
+                      onAspectRatioChange={setAspectRatio}
+                      quality={quality}
+                      onQualityChange={setQuality}
+                      outputFormat={outputFormat}
+                      onOutputFormatChange={setOutputFormat}
+                    />
+
+                    <Separator />
+
+                    <ReferenceImageUpload
+                      file={referenceImage}
+                      onFileChange={setReferenceImage}
+                    />
+
+                    {error && (
+                      <p className="text-sm text-destructive">{error}</p>
+                    )}
+
+                    <Button
+                      onClick={handleGenerate}
+                      disabled={isGenerating || !prompt.trim()}
+                      className="w-full gap-2"
+                      size="lg"
+                    >
+                      {isGenerating ? (
+                        <><Loader2 className="h-4 w-4 animate-spin" /> Membuat Gambar...</>
+                      ) : (
+                        <><Wand2 className="h-4 w-4" /> Buat Gambar</>
+                      )}
+                    </Button>
+                  </CardContent>
+                </Card>
+
+                {/* Templates Panel */}
+                <Card className="border-border">
+                  <CardContent className="pt-4">
+                    <PromptTemplates onSelectTemplate={(t) => { setPrompt(t); setEnhancedPrompt('') }} />
+                  </CardContent>
+                </Card>
+              </div>
+
+              {/* Right Panel — Result */}
+              <div className="lg:col-span-2">
+                <Card className="border-border min-h-[500px]">
+                  <CardContent className="p-6 flex items-center justify-center min-h-[500px]">
+                    {isGenerating ? (
+                      <div className="text-center space-y-4">
+                        <Loader2 className="h-12 w-12 animate-spin mx-auto text-muted-foreground" />
+                        <p className="text-muted-foreground">Membuat gambar Anda...</p>
+                      </div>
+                    ) : generatedImage ? (
+                      <div className="relative w-full aspect-square max-w-lg mx-auto">
+                        <Image
+                          src={`/uploads/${generatedImage.split('/').pop()}`}
+                          alt="Generated image"
+                          fill
+                          className="object-contain rounded-lg"
+                          priority
+                        />
+                      </div>
+                    ) : (
+                      <div className="text-center text-muted-foreground space-y-2">
+                        <ImageIcon className="h-16 w-16 mx-auto opacity-20" />
+                        <p className="text-lg">Hasil gambar akan muncul di sini</p>
+                        <p className="text-sm">Masukkan prompt dan klik &quot;Buat Gambar&quot;</p>
+                      </div>
+                    )}
+                  </CardContent>
+                </Card>
+              </div>
+            </div>
+          </TabsContent>
+
+          {/* Gallery Tab */}
+          <TabsContent value="gallery">
+            <GalleryGrid
+              records={history}
+              isLoading={isLoadingHistory}
+              onSelect={handleSelectRecord}
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+          </TabsContent>
+        </Tabs>
       </main>
+
+      <DownloadDialog
+        record={selectedRecord}
+        open={downloadDialogOpen}
+        onOpenChange={setDownloadDialogOpen}
+      />
     </div>
-  );
+  )
 }
