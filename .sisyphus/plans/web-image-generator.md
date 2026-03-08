@@ -1496,7 +1496,7 @@ Max Concurrent: 5 (Wave 1b + Wave 4)
 
 ### Wave 4 — UI Components (After Wave 1b, parallel with Waves 2-3, 5 parallel tasks)
 
-- [ ] 15. Layout Shell + Navigation
+- [x] 15. Layout Shell + Navigation
 
   **What to do**:
   - Buat `src/components/layout/app-shell.tsx`:
@@ -1585,7 +1585,7 @@ Max Concurrent: 5 (Wave 1b + Wave 4)
   - Files: `src/components/layout/app-shell.tsx, src/components/layout/header.tsx, src/components/layout/__tests__/app-shell.test.tsx`
   - Pre-commit: `pnpm typecheck`
 
-- [ ] 16. Prompt Input + Enhancement Toggle Component
+- [x] 16. Prompt Input + Enhancement Toggle Component
 
   **What to do**:
   - Buat `src/components/generator/prompt-input.tsx`:
@@ -1686,7 +1686,7 @@ Max Concurrent: 5 (Wave 1b + Wave 4)
   - Files: `src/components/generator/prompt-input.tsx, src/components/generator/__tests__/prompt-input.test.tsx`
   - Pre-commit: `pnpm vitest run src/components/generator/__tests__/prompt-input.test.tsx`
 
-- [ ] 17. Generation Options Panel (Aspect Ratio, Quality, Format)
+- [x] 17. Generation Options Panel (Aspect Ratio, Quality, Format)
 
   **What to do**:
   - Buat `src/components/generator/options-panel.tsx`:
@@ -1789,7 +1789,7 @@ Max Concurrent: 5 (Wave 1b + Wave 4)
   - Files: `src/components/generator/options-panel.tsx, src/components/generator/__tests__/options-panel.test.tsx`
   - Pre-commit: `pnpm vitest run src/components/generator/__tests__/options-panel.test.tsx`
 
-- [ ] 18. Reference Image Upload Component
+- [x] 18. Reference Image Upload Component
 
   **What to do**:
   - Buat `src/components/generator/image-upload.tsx`:
@@ -1889,7 +1889,7 @@ Max Concurrent: 5 (Wave 1b + Wave 4)
   - Files: `src/components/generator/image-upload.tsx, src/components/generator/__tests__/image-upload.test.tsx`
   - Pre-commit: `pnpm vitest run src/components/generator/__tests__/image-upload.test.tsx`
 
-- [ ] 19. Prompt Templates/Helper Panel
+- [x] 19. Prompt Templates/Helper Panel
 
   **What to do**:
   - Buat `src/components/generator/prompt-templates.tsx`:
@@ -1989,7 +1989,7 @@ Max Concurrent: 5 (Wave 1b + Wave 4)
 
 ### Wave 5 — UI Integration (After Waves 3-4, 4 parallel tasks)
 
-- [ ] 20. Generator Page — Integrate Form + API Calls
+- [x] 20. Generator Page — Integrate Form + API Calls
 
   **What to do**:
   - Buat `src/app/page.tsx` sebagai halaman utama generator:
@@ -2144,7 +2144,7 @@ Max Concurrent: 5 (Wave 1b + Wave 4)
   - Files: `src/app/page.tsx, src/app/page.test.tsx`
   - Pre-commit: `pnpm vitest run src/app/page.test.tsx`
 
-- [ ] 21. Gallery / History Grid Page
+- [x] 21. Gallery / History Grid Page
 
   **What to do**:
   - Buat `src/app/galeri/page.tsx` — halaman galeri/riwayat:
@@ -2273,7 +2273,7 @@ Max Concurrent: 5 (Wave 1b + Wave 4)
   - Files: `src/app/galeri/page.tsx, src/app/galeri/page.test.tsx`
   - Pre-commit: `pnpm vitest run src/app/galeri/page.test.tsx`
 
-- [ ] 22. Download Dialog — Format Selector + Download Action
+- [x] 22. Download Dialog — Format Selector + Download Action
 
   **What to do**:
   - Buat `src/components/download/download-dialog.tsx`:
@@ -2396,7 +2396,7 @@ Max Concurrent: 5 (Wave 1b + Wave 4)
   - Files: `src/components/download/download-dialog.tsx, src/components/download/__tests__/download-dialog.test.tsx`
   - Pre-commit: `pnpm vitest run src/components/download/__tests__/download-dialog.test.tsx`
 
-- [ ] 23. Error States + Loading States + Empty States
+- [x] 23. Error States + Loading States + Empty States
 
   **What to do**:
   - Buat `src/components/ui/states/loading-spinner.tsx`:

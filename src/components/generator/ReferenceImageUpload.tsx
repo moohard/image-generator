@@ -7,7 +7,7 @@ import { Badge } from '@/components/ui/badge'
 import { ImagePlus, X, AlertCircle } from 'lucide-react'
 
 const MAX_FILE_SIZE_MB = 10
-const MAX_FILES = 10
+// MAX_FILES = 10 (reserved for future multi-upload)
 const ALLOWED_TYPES = ['image/jpeg', 'image/png', 'image/webp']
 
 interface ReferenceImageUploadProps {
