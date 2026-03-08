@@ -10,3 +10,16 @@
 
 ### Resolved
 - (belum ada)
+
+## [2026-03-09] F1 Audit Findings
+
+### Open Issues
+1. `src/app/api/generations/route.ts` belum melakukan validasi upload server-side sesuai plan: hanya menerima satu `referenceImageBase64` string tanpa validasi jumlah file, MIME type, atau batas 10MB/file.
+2. Kepatuhan Bahasa Indonesia belum 100%: masih ada string UI berbahasa Inggris seperti `Auto` di `src/components/generator/GenerationOptions.tsx` dan `Generated image` di `src/app/page.tsx`.
+3. `src/components/layout/Navigation.tsx` menaut ke `/gallery`, tetapi `src/app/gallery/page.tsx` tidak ada; build lolos karena route tidak diakses saat build.
+
+### Verified Positives
+- API proxy tetap server-side; pencarian `ARK_API_KEY` di `src/` hanya muncul di config, API routes, dan test files.
+- `src/services/image-generation.ts` mengunduh URL hasil BytePlus lalu menyimpan ke local storage sebelum mengembalikan path ke UI.
+- `src/services/storage.ts` memakai `sharp` untuk konversi format download tanpa menimpa file original.
+- `pnpm vitest run`, `pnpm typecheck`, dan `pnpm build` semuanya exit code 0 saat audit.

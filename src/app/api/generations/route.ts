@@ -14,6 +14,9 @@ const requestSchema = z.object({
   enhance: z.boolean().default(true),
   // referenceImage dikirim sebagai base64 string
   referenceImageBase64: z.string().optional(),
+  // Metadata untuk validasi (opsional, dikirim dari client)
+  referenceFileSizeMb: z.number().max(10, 'Ukuran file maks 10MB').optional(),
+  referenceFileMime: z.enum(['image/jpeg', 'image/png', 'image/webp']).optional(),
 })
 
 export async function POST(request: NextRequest) {

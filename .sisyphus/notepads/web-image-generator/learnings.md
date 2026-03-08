@@ -101,3 +101,11 @@
 ### Verification Results
 - `pnpm vitest run src/__tests__/config.test.ts` → PASS (3 tests)
 - `pnpm typecheck` → 0 errors
+
+## [2026-03-09] F1 Audit Notes
+
+### Compliance Snapshot
+- Struktur file inti sesuai plan: 4 API routes, 4 service files, 1 repository, komponen generator/gallery, type files, dan `.env.example` tersedia.
+- Build dan typecheck dapat sukses meski masih ada gap fungsional; audit plan tetap perlu memeriksa isi file, bukan hanya exit code command.
+- Gap paling signifikan terhadap plan saat snapshot ini adalah validasi upload server-side yang belum diimplementasikan pada route generasi.
+- Untuk klaim "Bahasa Indonesia penuh", perlu audit literal string UI karena mixed-language masih mudah lolos dari review visual cepat.

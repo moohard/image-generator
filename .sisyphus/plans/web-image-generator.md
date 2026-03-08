@@ -2531,7 +2531,7 @@ Max Concurrent: 5 (Wave 1b + Wave 4)
 
 ### Wave 6 — Verification + Build (After Wave 5, 2 sequential tasks)
 
-- [ ] 24. E2E Browser Tests with Playwright
+- [x] 24. E2E Browser Tests with Playwright
 
   **What to do**:
   - Install Playwright: `pnpm add -D @playwright/test` + `pnpm exec playwright install chromium`
@@ -2646,7 +2646,7 @@ Max Concurrent: 5 (Wave 1b + Wave 4)
   - Files: `playwright.config.ts, e2e/generator.spec.ts, e2e/gallery.spec.ts, e2e/download.spec.ts, e2e/full-flow.spec.ts, package.json`
   - Pre-commit: `pnpm test:e2e`
 
-- [ ] 25. Build Verification + Final Lint/Typecheck
+- [x] 25. Build Verification + Final Lint/Typecheck
 
   **What to do**:
   - Run semua verification commands secara berurutan:
