@@ -1,0 +1,149 @@
+
+> web-image@0.1.0 dev /media/moohard/windows/laragon/www/web-image
+> next dev
+
+▲ Next.js 16.1.6 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://192.168.9.11:3000
+- Environments: .env
+
+✓ Starting...
+✓ Ready in 23.8s
+○ Compiling / ...
+ HEAD / 200 in 10.0s (compile: 9.3s, render: 709ms)
+ GET / 200 in 179ms (compile: 13ms, render: 167ms)
+Generation error: Error [ZodError]: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "ARK_API_KEY"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+    at getConfig (src/lib/config.ts:20:25)
+    at POST (src/app/api/generations/route.ts:35:29)
+  18 | export function getConfig(): Config {
+  19 |   if (!_config) {
+> 20 |     _config = envSchema.parse(process.env)
+     |                         ^
+  21 |   }
+  22 |   return _config
+  23 | }
+ POST /api/generations 500 in 2.4s (compile: 1992ms, render: 399ms)
+Generation error: Error [ZodError]: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "ARK_API_KEY"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+    at getConfig (src/lib/config.ts:20:25)
+    at POST (src/app/api/generations/route.ts:35:29)
+  18 | export function getConfig(): Config {
+  19 |   if (!_config) {
+> 20 |     _config = envSchema.parse(process.env)
+     |                         ^
+  21 |   }
+  22 |   return _config
+  23 | }
+ POST /api/generations 500 in 267ms (compile: 9ms, render: 258ms)
+ GET / 200 in 125ms (compile: 11ms, render: 114ms)
+Generation error: Error [ZodError]: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "ARK_API_KEY"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+    at getConfig (src/lib/config.ts:20:25)
+    at POST (src/app/api/generations/route.ts:35:29)
+  18 | export function getConfig(): Config {
+  19 |   if (!_config) {
+> 20 |     _config = envSchema.parse(process.env)
+     |                         ^
+  21 |   }
+  22 |   return _config
+  23 | }
+ POST /api/generations 500 in 212ms (compile: 7ms, render: 205ms)
+ GET /gallery 200 in 1482ms (compile: 1277ms, render: 205ms)
+ GET /api/history?limit=50 200 in 645ms (compile: 408ms, render: 237ms)
+ GET /uploads/img3.png 404 in 1342ms (compile: 913ms, render: 429ms)
+ GET /uploads/img1.png 404 in 1361ms (compile: 982ms, render: 379ms)
+ GET /uploads/img2.png 404 in 1363ms (compile: 1020ms, render: 343ms)
+ GET /uploads/img0.png 404 in 1363ms (compile: 1060ms, render: 304ms)
+ GET /uploads/img4.png 404 in 1398ms (compile: 1131ms, render: 267ms)
+⨯ The requested resource isn't a valid image for /uploads/img3.png received null
+⨯ The requested resource isn't a valid image for /uploads/img1.png received null
+⨯ The requested resource isn't a valid image for /uploads/img2.png received null
+⨯ The requested resource isn't a valid image for /uploads/img0.png received null
+⨯ The requested resource isn't a valid image for /uploads/img4.png received null
+Download error: Error [ZodError]: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "ARK_API_KEY"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+    at getConfig (src/lib/config.ts:20:25)
+    at GET (src/app/api/history/[id]/download/route.ts:31:29)
+  18 | export function getConfig(): Config {
+  19 |   if (!_config) {
+> 20 |     _config = envSchema.parse(process.env)
+     |                         ^
+  21 |   }
+  22 |   return _config
+  23 | }
+ GET /api/history/108/download?format=webp 500 in 3.8s (compile: 3.6s, render: 240ms)
+ GET /galeri 404 in 106ms (compile: 16ms, render: 90ms)
+✓ Compiled in 186ms
+ GET / 200 in 160ms (compile: 10ms, render: 150ms)
+ GET /gallery 200 in 56ms (compile: 20ms, render: 36ms)
+ GET /api/history?limit=50 200 in 21ms (compile: 6ms, render: 16ms)
+ GET /api/history?limit=50 200 in 17ms (compile: 4ms, render: 13ms)
+ GET /uploads/img4.png 404 in 329ms (compile: 42ms, render: 287ms)
+⨯ The requested resource isn't a valid image for /uploads/img4.png received null
+ GET /uploads/img3.png 404 in 392ms (compile: 103ms, render: 289ms)
+ GET /uploads/img2.png 404 in 391ms (compile: 130ms, render: 261ms)
+⨯ The requested resource isn't a valid image for /uploads/img3.png received null
+⨯ The requested resource isn't a valid image for /uploads/img2.png received null
+ GET /uploads/img1.png 404 in 389ms (compile: 193ms, render: 196ms)
+⨯ The requested resource isn't a valid image for /uploads/img1.png received null
+ GET /uploads/img0.png 404 in 329ms (compile: 186ms, render: 143ms)
+⨯ The requested resource isn't a valid image for /uploads/img0.png received null
+ GET /uploads/img4.png 404 in 387ms (compile: 59ms, render: 329ms)
+ GET /uploads/img3.png 404 in 387ms (compile: 97ms, render: 291ms)
+ GET /uploads/img2.png 404 in 387ms (compile: 141ms, render: 246ms)
+ GET /uploads/img1.png 404 in 390ms (compile: 175ms, render: 215ms)
+⨯ The requested resource isn't a valid image for /uploads/img4.png received null
+⨯ The requested resource isn't a valid image for /uploads/img3.png received null
+⨯ The requested resource isn't a valid image for /uploads/img2.png received null
+⨯ The requested resource isn't a valid image for /uploads/img1.png received null
+ GET /uploads/img0.png 404 in 400ms (compile: 288ms, render: 112ms)
+⨯ The requested resource isn't a valid image for /uploads/img0.png received null
+ GET / 200 in 133ms (compile: 15ms, render: 118ms)
+ GET /gallery 200 in 98ms (compile: 10ms, render: 88ms)
+ GET /api/history?limit=50 200 in 21ms (compile: 5ms, render: 16ms)
+ GET /uploads/img4.png 404 in 366ms (compile: 56ms, render: 310ms)
+ GET /uploads/img3.png 404 in 369ms (compile: 90ms, render: 279ms)
+ GET /uploads/img2.png 404 in 370ms (compile: 128ms, render: 242ms)
+ GET /uploads/img1.png 404 in 371ms (compile: 159ms, render: 212ms)
+⨯ The requested resource isn't a valid image for /uploads/img4.png received null
+⨯ The requested resource isn't a valid image for /uploads/img3.png received null
+⨯ The requested resource isn't a valid image for /uploads/img2.png received null
+⨯ The requested resource isn't a valid image for /uploads/img1.png received null
+ GET /uploads/img0.png 404 in 383ms (compile: 266ms, render: 117ms)
+⨯ The requested resource isn't a valid image for /uploads/img0.png received null
+ GET /api/history?limit=50 200 in 21ms (compile: 5ms, render: 15ms)
+ GET / 200 in 117ms (compile: 7ms, render: 111ms)
+ ELIFECYCLE  Command failed.

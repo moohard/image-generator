@@ -1,7 +1,22 @@
 {
   "active_plan": "/media/moohard/windows/laragon/www/web-image/.sisyphus/plans/web-image-generator.md",
   "started_at": "2026-03-08T14:26:07.052Z",
-  "session_ids": ["ses_33228ac78ffeRaJK6wJ7sVNyKS"],
+  "session_ids": ["ses_33228ac78ffeRaJK6wJ7sVNyKS", "ses_331a6285affezjQcKrsr27eZtK"],
   "plan_name": "web-image-generator",
-  "worktree_path": "/media/moohard/windows/laragon/www/web-image"
+  "worktree_path": "/media/moohard/windows/laragon/www/web-image",
+  "final_wave_status": "rejected_remediation_required",
+  "final_wave_verdicts": {
+    "F1": "REJECT",
+    "F2": "REJECT",
+    "F3": "PENDING",
+    "F4": "REJECT"
+  },
+  "remediation_waves": {
+    "R1": { "name": "Fix Critical Code Quality", "status": "pending", "priority": "P0", "tasks": 6 },
+    "R2": { "name": "Complete Missing Tests", "status": "pending", "priority": "P0", "tasks": 8 },
+    "R3": { "name": "Fix UI Compliance", "status": "pending", "priority": "P1", "tasks": 4 },
+    "R4": { "name": "Complete Evidence", "status": "pending", "priority": "P1", "tasks": 6 },
+    "R5": { "name": "Re-Run Final Wave", "status": "pending", "priority": "P0", "tasks": 4 }
+  },
+  "next_action": "Start R1: Fix Critical Code Quality (F2 findings)"
 }

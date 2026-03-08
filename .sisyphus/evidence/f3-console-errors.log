@@ -1,0 +1,8 @@
+Total messages: 15 (Errors: 5, Warnings: 0)
+Returning 5 messages for level "error"
+
+[ERROR] Failed to load resource: the server responded with a status of 400 (Bad Request) @ http://localhost:3000/_next/image?url=%2Fuploads%2Fimg4.png&w=384&q=75:0
+[ERROR] Failed to load resource: the server responded with a status of 400 (Bad Request) @ http://localhost:3000/_next/image?url=%2Fuploads%2Fimg3.png&w=384&q=75:0
+[ERROR] Failed to load resource: the server responded with a status of 400 (Bad Request) @ http://localhost:3000/_next/image?url=%2Fuploads%2Fimg2.png&w=384&q=75:0
+[ERROR] Failed to load resource: the server responded with a status of 400 (Bad Request) @ http://localhost:3000/_next/image?url=%2Fuploads%2Fimg1.png&w=384&q=75:0
+[ERROR] Failed to load resource: the server responded with a status of 400 (Bad Request) @ http://localhost:3000/_next/image?url=%2Fuploads%2Fimg0.png&w=384&q=75:0

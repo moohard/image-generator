@@ -2835,3 +2835,294 @@ curl -s -L "http://localhost:3000/api/history/1/download?format=webp" -o test.we
 - [ ] All UI text in Bahasa Indonesia
 - [ ] API key not exposed in any client-side code
 - [ ] Images stored locally and downloadable in PNG/JPEG/WebP
+
+---
+
+## Final Wave Audit Results
+
+**Audit Date**: 2026-03-09  
+**Auditors**: F1 (oracle), F2 (unspecified-high), F3 (unspecified-high + playwright), F4 (deep)  
+**Overall Status**: 🔴 **REJECTED** — Remediation Required
+
+### Wave Verdicts Summary
+
+| Wave | Reviewer | Verdict | Status | Key Findings |
+|------|----------|---------|--------|--------------|
+| F1 | Plan Compliance Audit | **REJECT** | ✅ Complete | 22/25 tasks non-compliant |
+| F2 | Code Quality Review | **REJECT** | ✅ Complete | 6 major, 6 minor issues |
+| F3 | Manual QA Playwright | **PENDING** | ⏳ In Progress | Evidence captured, report incomplete |
+| F4 | Scope Fidelity Check | **REJECT** | ✅ Complete | 3 missing must-haves |
+
+---
+
+### F1: Plan Compliance Audit — REJECT
+
+**Compliance Rate**: 3/25 tasks (12%)
+
+#### Compliant Tasks ✅
+- Task 2: Prisma + SQLite Schema + Migrations
+- Task 3: Shared TypeScript Types + Config Contracts
+- Task 4: Environment Validation + Config Module
+
+#### Non-Compliant Tasks 🔴 (22 tasks)
+
+**Category 1: Missing Evidence (Tasks 5-25)**
+- Task 5: shadcn/ui + Tailwind Dark Theme — evidence task-specific tidak ada
+- Task 6-10: Backend Services — QA scenarios plan tidak dijalankan
+- Task 11-14: API Routes — curl evidence tidak ada
+- Task 15-19: UI Components — visual/interaction evidence tidak ada
+- Task 20-23: UI Integration — Playwright evidence tidak ada
+- Task 24: E2E Tests — suite lengkap tidak ada
+- Task 25: Build Verification — lint masih 5 warnings
+
+**Category 2: Missing Test Files**
+- Task 14: `/api/history/[id]/download/route.test.ts` — tidak ada
+- Task 15: `src/components/layout/app-shell.test.tsx` — tidak ada
+- Task 16: `src/components/generator/__tests__/prompt-input.test.tsx` — tidak ada
+- Task 17: `src/components/generator/__tests__/options-panel.test.tsx` — tidak ada
+- Task 18: `src/components/generator/__tests__/image-upload.test.tsx` — tidak ada
+- Task 19: `src/components/generator/__tests__/prompt-templates.test.tsx` — tidak ada
+- Task 20: `src/app/page.test.tsx` — tidak ada
+- Task 21: `src/app/galeri/page.test.tsx` — tidak ada
+- Task 22: `src/components/download/__tests__/download-dialog.test.tsx` — tidak ada
+- Task 23: `src/components/ui/states/__tests__/states.test.tsx` — tidak ada
+- Task 24: `e2e/generator.spec.ts`, `e2e/gallery.spec.ts`, `e2e/download.spec.ts` — tidak ada
+
+**Category 3: Implementation Gaps**
+| Task | Gap | Plan Requirement | Actual Implementation |
+|------|-----|------------------|----------------------|
+| 5 | Dark mode only | Hapus light theme vars | `globals.css:50` masih punya `:root` light tokens |
+| 8 | Image result shape | Return `width`, `height` | Tidak dikembalikan |
+| 12 | Multi-reference upload | Max 10 files | Single file only |
+| 14 | Download default format | Original format | Hardcoded `png` |
+| 15 | Layout shell | `app-shell.tsx`, `header.tsx` | Tidak ada, inline di layout |
+| 20 | Result display | Unduh + Buat Lagi buttons + info | Tidak ada buttons, tidak ada info |
+| 21 | Gallery route | `/galeri` | `/gallery` |
+| 21 | Gallery features | Modal detail, pagination, relative time, badge Enhanced | Grid only, no modal, no pagination |
+| 22 | Download dialog | Preview, radio group, default original, toast error | No preview, hardcoded default, console.error |
+| 23 | State components | `src/components/ui/states/*` reusable | Inline di pages |
+| 24 | E2E suite | 5 spec files | 1 spec file only (`homepage.spec.ts`) |
+
+**Category 4: UI Language Compliance**
+- ❌ `Web Image` (Navigation.tsx:13)
+- ❌ `Beta` (Navigation.tsx:14)
+- ❌ `Auto` (GenerationOptions.tsx)
+- ❌ `Generated image` (page.tsx)
+- ❌ `Template Prompt` (PromptTemplates.tsx) — campur bahasa
+- ❌ `Generator` (page tabs)
+
+---
+
+### F2: Code Quality Review — REJECT
+
+**Overall Quality**: Fair  
+**Critical Issues**: 0 | **Major Issues**: 6 | **Minor Issues**: 6
+
+#### Category Scores
+
+| Category | Score | Status |
+|----------|-------|--------|
+| Type Safety | 5/10 | 🔴 Poor |
+| Error Handling | 5/10 | 🔴 Poor |
+| Code Duplication (DRY) | 6/10 | 🟡 Fair |
+| Separation of Concerns | 4/10 | 🔴 Poor |
+| Function Complexity | 4/10 | 🔴 Poor |
+| Naming & Readability | 7/10 | 🟢 Good |
+| Import Health | 8/10 | 🟢 Good |
+
+#### Critical Issues (Must Fix Before Approval)
+
+| ID | Severity | File | Issue | Impact |
+|----|----------|------|-------|--------|
+| F2-01 | MAJOR | `src/app/api/generations/route.ts:12,79` | `aspectRatio` divalidasi sebagai `z.string()` lalu di-cast ke union type | Type safety bypassed, invalid values bisa masuk |
+| F2-02 | MAJOR | `src/services/byteplus-client.ts:45,51,71,77` | Response provider di-cast mentah tanpa schema validation | Runtime error jika response shape berubah |
+| F2-03 | MAJOR | `src/app/api/generations/route.ts:22` | Route menumpuk validation, file decoding, orchestration, persistence, response mapping | Maintainability rendah, sulit test, violation SRP |
+| F2-04 | MAJOR | `src/app/page.tsx:20` | `HomePage` 240+ baris dengan UI state + network logic + file encoding | Component terlalu kompleks, sulit maintain |
+| F2-05 | MAJOR | `src/services/image-generation.ts:39,47` | Typed error dari client dibungkus jadi `Error` generik | Error context hilang, caller tidak bisa handle specific errors |
+| F2-06 | MAJOR | `prisma/schema.prisma:7` + `src/types/generation.ts:3` | Type duplication antara Prisma schema dan manual interface | Risk drift, perubahan schema tidak otomatis update types |
+
+#### Minor Issues (Should Fix)
+
+| ID | Severity | File | Issue |
+|----|----------|------|-------|
+| F2-07 | MINOR | `src/app/page.tsx:27` | `outputFormat` state tidak terhubung ke behavior unduhan |
+| F2-08 | MINOR | `src/__tests__/types.test.ts:4,9` | Unused imports menyebabkan lint warnings |
+| F2-09 | MINOR | Multiple files | Magic strings untuk MIME types dan model IDs tersebar |
+| F2-10 | MINOR | Multiple files | Generic variable names (`data`, `result`) di beberapa scope |
+| F2-11 | MINOR | Service/Repository APIs | Missing JSDoc untuk kontrak error dan fallback behavior |
+| F2-12 | MINOR | API routes | `console.error` tanpa struktur atau correlation id |
+
+#### Verification Results
+```
+pnpm lint       → PASS (5 warnings di test file)
+pnpm typecheck  → PASS
+pnpm build      → PASS
+lsp_diagnostics → Clean untuk file prioritas
+```
+
+---
+
+### F3: Manual QA Playwright — IN PROGRESS
+
+**Status**: Evidence collection complete, report pending finalization
+
+#### Evidence Captured
+
+| File | Scenario | Status |
+|------|----------|--------|
+| `f3-1-1-t2i-enhance.png` | Text-to-image dengan enhancement | ✅ Captured |
+| `f3-1-2-i2i.png` | Image-to-image dengan reference | ✅ Captured |
+| `f3-1-3-no-enhance.png` | Enhancement toggle OFF | ✅ Captured |
+| `f3-1-4-aspect-ratio.png` | Aspect ratio selector | ✅ Captured |
+| `f3-1-5-quality.png` | Quality selector (1K/2K/4K) | ✅ Captured |
+| `f3-1-6-format.png` | Output format selector | ✅ Captured |
+| `f3-1-7-loading.png` | Loading state during generation | ✅ Captured |
+| `f3-1-8-error-state.png` | Error state display | ✅ Captured |
+| `f3-1-9-result-display.png` | Result display after generation | ✅ Captured |
+| `f3-2-1-grid.png` | Gallery grid with history | ✅ Captured |
+| `f3-3-1-format.png` | Download format selector | ✅ Captured |
+| `f3-3-2-download-action.png` | Download action flow | ✅ Captured |
+| `f3-3-3-download-error.png` | Download error handling | ✅ Captured |
+| `f3-4-1-dark-mode.png` | Dark mode verification | ✅ Captured |
+| `f3-4-2-indonesian.png` | Bahasa Indonesia verification | ✅ Captured |
+| `f3-4-5-navigation.png` | Navigation flow | ✅ Captured |
+| `f3-bug-404-galeri.png` | Bug: 404 route /galeri | ⚠️ Bug found |
+
+#### Known Issues from F3
+- Route `/galeri` returns 404 — actual route is `/gallery`
+- Dev server log captured in `f3-dev-server.log`
+
+---
+
+### F4: Scope Fidelity Check — REJECT
+
+**Guardrail Compliance**: 13/13 ✅ (No violations)  
+**Must Have Compliance**: 7/10 ⚠️ (3 gaps)
+
+#### "Must NOT Have" — All Compliant ✅
+
+| Guardrail | Status | Evidence |
+|-----------|--------|----------|
+| No authentication | ✅ COMPLIANT | grep: no matches for auth/login/register/session |
+| No social features | ✅ COMPLIANT | grep: no matches for share/public/follow/like |
+| No billing system | ✅ COMPLIANT | grep: no matches for billing/payment/stripe/subscription |
+| No multi-user support | ✅ COMPLIANT | Schema no userId/ownerId, single-user design |
+| No cloud storage | ✅ COMPLIANT | LocalStorageService di `src/services/storage.ts` |
+| No WebSockets/workers | ✅ COMPLIANT | grep: no websocket/socket.io/worker/queue |
+| No canvas editing | ✅ COMPLIANT | grep: no canvas/mask/upscale/crop/editor |
+| No advanced gallery | ✅ COMPLIANT | No folder/tag/search/favorite/bulk features |
+| No delete/archive/retry | ✅ COMPLIANT | Repository append-only, no DELETE/PUT/PATCH |
+| No admin dashboard | ✅ COMPLIANT | No admin routes or config UI |
+| No mobile-native app | ✅ COMPLIANT | Web-only Next.js stack |
+| No batch generation | ✅ COMPLIANT | `n: 1` enforced in client |
+| No prompt marketplace | ✅ COMPLIANT | Templates hardcoded local only |
+
+#### "Must Have" — 3 Gaps 🔴
+
+| Requirement | Status | Gap | Evidence |
+|-------------|--------|-----|----------|
+| Server-side API proxy | ✅ IMPLEMENTED | - | `src/services/byteplus-client.ts:32` |
+| Download remote to local | ✅ IMPLEMENTED | - | `src/services/image-generation.ts:33,46` |
+| Format conversion via sharp | ✅ IMPLEMENTED | - | `src/app/api/history/[id]/download/route.ts:33` |
+| SQLite stores paths not blobs | ✅ IMPLEMENTED | - | `prisma/schema.prisma:16` |
+| UI text Bahasa Indonesia | ⚠️ PARTIAL | Masih ada string Inggris | Navigation.tsx:13,14; GenerationOptions.tsx; page.tsx |
+| Dark mode only styling | ❌ MISSING | Light tokens di `globals.css:50` | `:root` masih punya light theme vars |
+| Prompt enhancement toggle | ✅ IMPLEMENTED | - | `src/app/page.tsx:23`, fallback di `prompt-enhance.ts:20` |
+| Double-submit prevention | ✅ IMPLEMENTED | - | Button disabled saat loading |
+| Upload validation server-side | ⚠️ PARTIAL | Hanya single file, bukan max 10 | `src/app/api/generations/route.ts:57,67` |
+| TDD: test sebelum implementasi | ❌ UNVERIFIED | Evidence RED-before-GREEN tidak lengkap | Evidence hanya task 1-4 |
+
+---
+
+## Remediation Plan
+
+**Priority**: P0 (Critical) → P1 (Major) → P2 (Minor)
+
+### Wave R1: Fix Critical Code Quality (F2 Issues) — P0
+
+**Goal**: Address 6 major code quality issues before re-audit
+
+| Task | Description | Files | Acceptance Criteria |
+|------|-------------|-------|---------------------|
+| R1-1 | Extract validation helper dari `generations/route.ts` | `src/app/api/generations/route.ts`, `src/lib/validation.ts` | Route < 100 baris, validation logic extracted |
+| R1-2 | Tambah schema validation untuk BytePlus response | `src/services/byteplus-client.ts`, `src/schemas/byteplus.ts` | No more `as` cast, Zod schema validation |
+| R1-3 | Pecah HomePage jadi custom hooks + presentational | `src/app/page.tsx` → `src/hooks/useGenerator.ts`, `src/components/generator/GeneratorPage.tsx` | Component < 100 baris, hooks terpisah |
+| R1-4 | Preserve typed error di service layer | `src/services/image-generation.ts`, `src/lib/errors.ts` | Domain errors dengan context, no generic Error |
+| R1-5 | Fix aspectRatio type safety | `src/app/api/generations/route.ts`, `src/types/api.ts` | Zod enum validation, no cast |
+| R1-6 | Derive types dari Prisma schema | `src/types/generation.ts`, `prisma/schema.prisma` | No manual duplication, types from Prisma |
+
+### Wave R2: Complete Missing Tests (F1 Issues) — P0
+
+**Goal**: Create all missing test files per plan
+
+| Task | Description | Files | Acceptance Criteria |
+|------|-------------|-------|---------------------|
+| R2-1 | Download route test | `src/app/api/history/[id]/download/route.test.ts` | Test format conversion, error handling |
+| R2-2 | UI components tests (Wave 4) | `src/components/generator/__tests__/*.tsx` | 5+ tests per component |
+| R2-3 | Generator page test | `src/app/page.test.tsx` | Test full flow, error states, loading |
+| R2-4 | Gallery page test | `src/app/galeri/page.test.tsx` | Test grid, empty state, pagination |
+| R2-5 | Download dialog test | `src/components/download/__tests__/download-dialog.test.tsx` | Test format selection, download flow |
+| R2-6 | State components tests | `src/components/ui/states/__tests__/states.test.tsx` | 7+ tests for all state components |
+| R2-7 | E2E suite | `e2e/generator.spec.ts`, `e2e/gallery.spec.ts`, `e2e/download.spec.ts` | Full flow coverage |
+| R2-8 | Add test:e2e scripts | `package.json` | `test:e2e`, `test:e2e:ui` commands |
+
+### Wave R3: Fix UI Compliance (F1, F4 Issues) — P1
+
+**Goal**: 100% Bahasa Indonesia, strict dark mode only
+
+| Task | Description | Files | Acceptance Criteria |
+|------|-------------|-------|---------------------|
+| R3-1 | Hapus light theme tokens | `src/app/globals.css` | Only `.dark` vars, no `:root` light vars |
+| R3-2 | Translate remaining English strings | `src/components/layout/Navigation.tsx`, `src/app/page.tsx`, `src/components/generator/*.tsx` | 100% Indonesian UI text |
+| R3-3 | Fix route path `/galeri` | `src/app/gallery/` → `src/app/galeri/`, Navigation links | Route matches plan |
+| R3-4 | Implement multi-file upload validation | `src/app/api/generations/route.ts`, `src/components/generator/ReferenceImageUpload.tsx` | Max 10 files, 10MB each, server validation |
+
+### Wave R4: Complete Evidence (F1 Issues) — P1
+
+**Goal**: Execute and document all QA scenarios
+
+| Task | Description | Evidence Path | Acceptance Criteria |
+|------|-------------|---------------|---------------------|
+| R4-1 | Task 5-10 QA scenarios | `.sisyphus/evidence/task-{5-10}-*.txt` | All scenarios executed, evidence saved |
+| R4-2 | Task 11-14 curl tests | `.sisyphus/evidence/task-{11-14}-curl.txt` | API smoke tests per plan |
+| R4-3 | Task 15-19 component tests | `.sisyphus/evidence/task-{15-19}-*.png` | Visual/interaction evidence |
+| R4-4 | Task 20-23 integration tests | `.sisyphus/evidence/task-{20-23}-*.png` | Playwright flows |
+| R4-5 | Task 24 E2E execution | `.sisyphus/evidence/task-24-e2e/*.png` | Full E2E suite run |
+| R4-6 | Task 25 final verification | `.sisyphus/evidence/task-25-*.txt` | lint/typecheck/test/build all pass |
+
+### Wave R5: Re-Run Final Wave — P0
+
+**Goal**: Pass all 4 Final Wave reviewers
+
+| Reviewer | Session | Success Criteria |
+|----------|---------|------------------|
+| F1 | Plan Compliance | 25/25 tasks compliant, all evidence present |
+| F2 | Code Quality | All major issues fixed, scores > 7/10 |
+| F3 | Manual QA | All scenarios pass, no critical bugs |
+| F4 | Scope Fidelity | 10/10 must-haves implemented |
+
+---
+
+## Remediation Progress Tracker
+
+| Wave | Tasks | Status | Started | Completed | Notes |
+|------|-------|--------|---------|-----------|-------|
+| R1 | R1-1 to R1-6 | 🔴 Pending | - | - | Blocker: Must complete before F2 re-audit |
+| R2 | R2-1 to R2-8 | 🔴 Pending | - | - | Blocker: Must complete before F1 re-audit |
+| R3 | R3-1 to R3-4 | 🔴 Pending | - | - | Required for F1/F4 compliance |
+| R4 | R4-1 to R4-6 | 🔴 Pending | - | - | Evidence gap closure |
+| R5 | F1-F4 re-audit | 🔴 Pending | - | - | Final approval gate |
+
+---
+
+## Next Session Action Plan
+
+1. **Start with R1** — Fix critical code quality issues (F2 findings)
+2. **Then R2** — Create missing test files
+3. **Then R3** — Fix UI compliance
+4. **Then R4** — Execute and document QA scenarios
+5. **Finally R5** — Re-run Final Wave audit
+
+**Estimated Effort**: Large (5 remediation waves)  
+**Critical Path**: R1 → R2 → R5 (F2 and F1 are blocking)  
+**Parallel Execution**: R3 and R4 can run parallel after R1-R2 complete

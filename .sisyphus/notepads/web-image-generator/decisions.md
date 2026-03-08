@@ -12,3 +12,11 @@
 - Gunakan App Router (sudah ada)
 - SQLite + Prisma untuk persistence
 - `uploads/` directory untuk local image storage
+
+## 2026-03-09 - F4 Verdict Decision
+- Keputusan audit: REJECT untuk release gate F4.
+- Rationale: walau guardrail larangan bersih (0 violation), ada 3 gap pada requirement Must Have sehingga scope fidelity belum lolos.
+
+## 2026-03-09 - F3 QA Decision
+- Keputusan QA manual: REJECT untuk release kandidat saat ini.
+- Rationale: flow inti generate dan download gagal pada runtime aktual, sehingga aplikasi belum memenuhi acceptance criteria user-facing.
