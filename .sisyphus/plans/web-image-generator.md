@@ -587,7 +587,7 @@ Max Concurrent: 5 (Wave 1b + Wave 4)
   - Files: `src/lib/config.ts, src/__tests__/config.test.ts`
   - Pre-commit: `pnpm vitest run src/__tests__/config.test.ts`
 
-- [ ] 5. shadcn/ui + Tailwind Dark Theme Setup
+- [x] 5. shadcn/ui + Tailwind Dark Theme Setup
 
   **What to do**:
   - Inisialisasi shadcn/ui: `pnpm dlx shadcn@latest init` — pilih dark theme default, CSS variables, alias `@/components`

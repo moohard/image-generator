@@ -10,7 +10,7 @@ export default defineConfig({
     globals: true,
     setupFiles: ["./src/__tests__/setup-env.ts"],
     env: {
-      DATABASE_URL: "file:./dev.db",
+      DATABASE_URL: `file://${path.resolve('./prisma/dev.db')}`,
     },
   },
   resolve: {
