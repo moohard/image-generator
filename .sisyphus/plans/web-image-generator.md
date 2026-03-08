@@ -324,7 +324,7 @@ Max Concurrent: 5 (Wave 1b + Wave 4)
   - Files: `package.json, tsconfig.json, next.config.ts, vitest.config.ts, playwright.config.ts, .env.example, .gitignore, src/__tests__/setup.test.ts`
   - Pre-commit: `pnpm vitest run && pnpm typecheck`
 
-- [ ] 2. Prisma + SQLite Schema + Migrations
+- [x] 2. Prisma + SQLite Schema + Migrations
 
   **What to do**:
   - Install Prisma: `pnpm add prisma @prisma/client && pnpm prisma init --datasource-provider sqlite`
@@ -412,7 +412,7 @@ Max Concurrent: 5 (Wave 1b + Wave 4)
   - Files: `prisma/schema.prisma, prisma/migrations/*, src/lib/prisma.ts, src/__tests__/prisma-schema.test.ts`
   - Pre-commit: `pnpm prisma generate && pnpm vitest run src/__tests__/prisma-schema.test.ts`
 
-- [ ] 3. Shared TypeScript Types + Config Contracts
+- [x] 3. Shared TypeScript Types + Config Contracts
 
   **What to do**:
   - Buat `src/types/api.ts` — tipe untuk BytePlus API request/response:
@@ -504,7 +504,7 @@ Max Concurrent: 5 (Wave 1b + Wave 4)
   - Files: `src/types/api.ts, src/types/generation.ts, src/types/index.ts, src/__tests__/types.test.ts`
   - Pre-commit: `pnpm typecheck`
 
-- [ ] 4. Environment Validation + Config Module
+- [x] 4. Environment Validation + Config Module
 
   **What to do**:
   - Install zod: `pnpm add zod`
