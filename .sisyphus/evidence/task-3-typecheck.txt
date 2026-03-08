@@ -1,0 +1,5 @@
+
+> web-image@0.1.0 typecheck /media/moohard/windows/laragon/www/web-image
+> tsc --noEmit
+
+=== EXIT CODE: 0 ===
