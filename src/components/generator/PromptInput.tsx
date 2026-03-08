@@ -41,7 +41,7 @@ export function PromptInput({
             id="enhance-toggle"
             checked={enhance}
             onCheckedChange={onEnhanceToggle}
-            aria-label="Toggle prompt enhancement"
+            aria-label="Aktifkan/nonaktifkan perkuatan prompt"
           />
         </div>
       </div>
