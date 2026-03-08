@@ -17,7 +17,7 @@ const ASPECT_RATIOS: { value: AspectRatio; label: string }[] = [
   { value: '4:5', label: '4:5' },
   { value: '5:4', label: '5:4' },
   { value: '21:9', label: '21:9' },
-  { value: 'auto', label: 'Auto' },
+  { value: 'auto', label: 'Otomatis' },
 ]
 
 interface GenerationOptionsProps {

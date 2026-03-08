@@ -109,3 +109,10 @@
 - Build dan typecheck dapat sukses meski masih ada gap fungsional; audit plan tetap perlu memeriksa isi file, bukan hanya exit code command.
 - Gap paling signifikan terhadap plan saat snapshot ini adalah validasi upload server-side yang belum diimplementasikan pada route generasi.
 - Untuk klaim "Bahasa Indonesia penuh", perlu audit literal string UI karena mixed-language masih mudah lolos dari review visual cepat.
+
+## [2026-03-09] F1 Re-Verification Notes
+
+### Audit Learnings
+- Kehadiran field validasi di schema belum cukup untuk memenuhi requirement "server-side validation" jika nilai masih opsional dan sepenuhnya dipercaya dari client payload.
+- `pnpm build` yang sukses berguna untuk konfirmasi route existence (`/gallery`), tetapi tidak otomatis membuktikan semua must-have plan sudah terpenuhi.
+- Audit kepatuhan perlu membedakan antara "fitur ada" dan "fitur ditegakkan dengan benar".

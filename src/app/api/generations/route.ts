@@ -48,11 +48,31 @@ export async function POST(request: NextRequest) {
       finalPrompt = enhancedPrompt
     }
 
-    // Build form data (referenceImage sebagai File jika ada)
+    // Validasi dan build referenceFile jika ada
     let referenceFile: File | undefined
     if (referenceImageBase64) {
       const buffer = Buffer.from(referenceImageBase64, 'base64')
-      referenceFile = new File([buffer], 'reference.png', { type: 'image/png' })
+      // Validasi ukuran file (max 10MB)
+      const sizeMb = buffer.length / (1024 * 1024)
+      if (sizeMb > 10) {
+        return NextResponse.json(
+          { error: 'Ukuran file referensi melebihi batas 10MB' },
+          { status: 400 }
+        )
+      }
+      // Validasi MIME type berdasarkan magic bytes
+      const isJpeg = buffer[0] === 0xff && buffer[1] === 0xd8
+      const isPng = buffer[0] === 0x89 && buffer[1] === 0x50 && buffer[2] === 0x4e && buffer[3] === 0x47
+      const isWebp = buffer.toString('ascii', 8, 12) === 'WEBP'
+      if (!isJpeg && !isPng && !isWebp) {
+        return NextResponse.json(
+          { error: 'Format file referensi tidak didukung. Gunakan JPEG, PNG, atau WebP' },
+          { status: 400 }
+        )
+      }
+      const mimeType = isJpeg ? 'image/jpeg' : isPng ? 'image/png' : 'image/webp'
+      const ext = isJpeg ? 'jpg' : isPng ? 'png' : 'webp'
+      referenceFile = new File([buffer], `reference.${ext}`, { type: mimeType })
     }
 
     const result = await generateImage(

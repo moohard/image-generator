@@ -223,7 +223,7 @@ export default function HomePage() {
                       <div className="relative w-full aspect-square max-w-lg mx-auto">
                         <Image
                           src={`/uploads/${generatedImage.split('/').pop()}`}
-                          alt="Generated image"
+                          alt="Gambar yang dihasilkan"
                           fill
                           className="object-contain rounded-lg"
                           priority
