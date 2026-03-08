@@ -666,7 +666,7 @@ Max Concurrent: 5 (Wave 1b + Wave 4)
 
 ### Wave 2 — Backend Services (After Wave 1b, 5 parallel tasks)
 
-- [ ] 6. BytePlus API Client Wrapper
+- [x] 6. BytePlus API Client Wrapper
 
   **What to do**:
   - Buat `src/services/byteplus-client.ts` — HTTP client wrapper untuk BytePlus ARK API:
@@ -764,7 +764,7 @@ Max Concurrent: 5 (Wave 1b + Wave 4)
   - Files: `src/services/byteplus-client.ts, src/services/byteplus-client.test.ts`
   - Pre-commit: `pnpm vitest run src/services/byteplus-client.test.ts`
 
-- [ ] 7. Prompt Enhancement Service
+- [x] 7. Prompt Enhancement Service
 
   **What to do**:
   - Buat `src/services/prompt-enhance.ts`:
@@ -849,7 +849,7 @@ Max Concurrent: 5 (Wave 1b + Wave 4)
   - Files: `src/services/prompt-enhance.ts, src/services/prompt-enhance.test.ts`
   - Pre-commit: `pnpm vitest run src/services/prompt-enhance.test.ts`
 
-- [ ] 8. Image Generation Service
+- [x] 8. Image Generation Service
 
   **What to do**:
   - Buat `src/services/image-generation.ts`:
@@ -942,7 +942,7 @@ Max Concurrent: 5 (Wave 1b + Wave 4)
   - Files: `src/services/image-generation.ts, src/services/image-generation.test.ts`
   - Pre-commit: `pnpm vitest run src/services/image-generation.test.ts`
 
-- [ ] 9. Local File Storage Service
+- [x] 9. Local File Storage Service
 
   **What to do**:
   - Install sharp: `pnpm add sharp && pnpm add -D @types/sharp`
@@ -1029,7 +1029,7 @@ Max Concurrent: 5 (Wave 1b + Wave 4)
   - Files: `src/services/storage.ts, src/services/storage.test.ts`
   - Pre-commit: `pnpm vitest run src/services/storage.test.ts`
 
-- [ ] 10. History Repository / Prisma CRUD
+- [x] 10. History Repository / Prisma CRUD
 
   **What to do**:
   - Buat `src/repositories/history.ts`:
@@ -1117,7 +1117,7 @@ Max Concurrent: 5 (Wave 1b + Wave 4)
 
 ### Wave 3 — API Routes (After Wave 2, 4 parallel tasks)
 
-- [ ] 11. POST /api/prompt/enhance Route
+- [x] 11. POST /api/prompt/enhance Route
 
   **What to do**:
   - Buat `src/app/api/prompt/enhance/route.ts`:
@@ -1200,7 +1200,7 @@ Max Concurrent: 5 (Wave 1b + Wave 4)
   - Files: `src/app/api/prompt/enhance/route.ts, src/app/api/prompt/enhance/route.test.ts`
   - Pre-commit: `pnpm vitest run src/app/api/prompt/enhance/route.test.ts`
 
-- [ ] 12. POST /api/generations Route
+- [x] 12. POST /api/generations Route
 
   **What to do**:
   - Buat `src/app/api/generations/route.ts`:
@@ -1308,7 +1308,7 @@ Max Concurrent: 5 (Wave 1b + Wave 4)
   - Files: `src/app/api/generations/route.ts, src/app/api/generations/route.test.ts`
   - Pre-commit: `pnpm vitest run src/app/api/generations/route.test.ts`
 
-- [ ] 13. GET /api/history Route
+- [x] 13. GET /api/history Route
 
   **What to do**:
   - Buat `src/app/api/history/route.ts`:
@@ -1392,7 +1392,7 @@ Max Concurrent: 5 (Wave 1b + Wave 4)
   - Files: `src/app/api/history/route.ts, src/app/api/history/route.test.ts`
   - Pre-commit: `pnpm vitest run src/app/api/history/route.test.ts`
 
-- [ ] 14. GET /api/history/[id]/download Route
+- [x] 14. GET /api/history/[id]/download Route
 
   **What to do**:
   - Buat `src/app/api/history/[id]/download/route.ts`:
