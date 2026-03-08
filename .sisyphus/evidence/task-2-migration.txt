@@ -1,0 +1,31 @@
+# Prisma Migration Evidence
+
+## Command
+pnpm prisma migrate dev --name init
+
+## Output
+```
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma/schema.prisma.
+Datasource "db": SQLite database "dev.db" at "file:./dev.db"
+
+SQLite database dev.db created at file:./dev.db
+
+Applying migration `20260308144951_init`
+
+The migration(s) have been created and applied from new schema changes:
+
+prisma/migrations/
+  └─ 20260308144951_init/
+    └─ migration.sql
+
+Your database is now in sync with your schema.
+```
+
+## Database File
+- Location: prisma/dev.db
+- SQLite database created successfully
+
+## Migration File
+- Location: prisma/migrations/20260308144951_init/migration.sql

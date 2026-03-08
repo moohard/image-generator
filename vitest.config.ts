@@ -6,8 +6,12 @@ export default defineConfig({
   plugins: [react()],
   test: {
     environment: "happy-dom",
-    include: ["src/**/*.test.ts", "src/**/*.test.tsx"],
+    include: ["./src/**/*.test.ts", "./src/**/*.test.tsx"],
     globals: true,
+    setupFiles: ["./src/__tests__/setup-env.ts"],
+    env: {
+      DATABASE_URL: "file:./dev.db",
+    },
   },
   resolve: {
     alias: {

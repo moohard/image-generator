@@ -1,0 +1,23 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Generation {
+  id                 Int      @id @default(autoincrement())
+  prompt             String
+  enhancedPrompt     String?
+  model              String   @default("seedream-4-5-251128")
+  aspectRatio        String   @default("1:1")
+  quality            String   @default("2K")
+  imagePath          String
+  originalUrl        String?
+  revisedPrompt      String?
+  referenceImagePath String?
+  width              Int?
+  height             Int?
+  createdAt          DateTime @default(now())
+}

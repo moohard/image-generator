@@ -1,0 +1,19 @@
+# Prisma Generate Evidence
+
+## Command
+pnpm prisma generate
+
+## Output
+```
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma/schema.prisma.
+
+✔ Generated Prisma Client (v7.4.2) to ./node_modules/.pnpm/@prisma+client@7.4.2_prisma@7.4.2_@types+react@19.2.14_better-sqlite3@12.6.2_react-dom@_a60644f2a706fc702a353760ebdd8577/node_modules/@prisma/client in 216ms
+
+Start by importing your Prisma Client (See: https://pris.ly/d/importing-client)
+```
+
+## Generated Client
+- Version: 7.4.2
+- Location: node_modules/.pnpm/@prisma+client@7.4.2_.../node_modules/@prisma/client
